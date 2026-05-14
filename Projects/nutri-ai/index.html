@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NutriAI — Smart Grocery Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- =================== SPLASH =================== -->
+    <section id="splash" class="screen active">
+      <div class="particles">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="splash-center">
+        <div class="logo-ring"><div class="logo-inner">🥗</div></div>
+        <h1 class="logo-text">Nutri<span>AI</span></h1>
+        <p class="tagline">Your Smart Grocery Assistant</p>
+        <div class="spinner"></div>
+      </div>
+    </section>
+
+    <!-- =================== AUTH =================== -->
+    <section id="auth" class="screen">
+      <div class="particles">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="glass-card auth-card">
+        <div class="auth-brand">🥗 Nutri<span class="accent">AI</span></div>
+        <div class="auth-tabs">
+          <button class="tab active" data-tab="login">Login</button>
+          <button class="tab" data-tab="signup">Sign Up</button>
+        </div>
+
+        <form id="login-form" class="auth-form active">
+          <label>Email or Username</label>
+          <input type="text" id="login-user" placeholder="admin" required />
+          <label>Password</label>
+          <div class="pw-wrap">
+            <input
+              type="password"
+              id="login-pass"
+              placeholder="admin123"
+              required
+            />
+            <button type="button" class="pw-toggle" data-target="login-pass">
+              👁️
+            </button>
+          </div>
+          <div class="auth-row">
+            <label class="chk"
+              ><input type="checkbox" id="remember" /> Remember Me</label
+            >
+            <a href="#" class="link">Forgot?</a>
+          </div>
+          <p id="auth-error" class="error hidden"></p>
+          <button type="submit" class="btn-glow">Login →</button>
+          <div class="divider"><span>or continue with</span></div>
+          <button type="button" class="btn-google" id="google-btn">
+            <span class="g-icon">G</span> Continue with Google
+          </button>
+          <p class="demo-hint">Demo: <b>admin</b> / <b>admin123</b></p>
+        </form>
+
+        <form id="signup-form" class="auth-form">
+          <label>Full Name</label>
+          <input type="text" id="su-name" placeholder="Your name" required />
+          <label>Email</label>
+          <input
+            type="email"
+            id="su-email"
+            placeholder="you@email.com"
+            required
+          />
+          <label>Password</label>
+          <div class="pw-wrap">
+            <input
+              type="password"
+              id="su-pass"
+              placeholder="Create password"
+              required
+            />
+            <button type="button" class="pw-toggle" data-target="su-pass">
+              👁️
+            </button>
+          </div>
+          <button type="submit" class="btn-glow">Create Account →</button>
+          <p class="demo-hint">New accounts go through onboarding.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- =================== ONBOARDING =================== -->
+    <section id="onboarding" class="screen">
+      <div class="onboard-wrap">
+        <div class="progress-dots">
+          <span class="dot active"></span><span class="dot"></span
+          ><span class="dot"></span><span class="dot"></span>
+        </div>
+
+        <!-- Step 1: Lifestyle -->
+        <div class="onboard-step active" data-step="1">
+          <h2>What's your lifestyle?</h2>
+          <p class="muted">We'll tailor suggestions to match.</p>
+          <div class="option-grid">
+            <button class="opt" data-val="Vegetarian">
+              🥦<br />Vegetarian
+            </button>
+            <button class="opt" data-val="Vegan">🌱<br />Vegan</button>
+            <button class="opt" data-val="Non-Veg">
+              🍗<br />Non-Vegetarian
+            </button>
+            <button class="opt" data-val="Eggitarian">
+              🥚<br />Eggitarian
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: Health Goal -->
+        <div class="onboard-step" data-step="2">
+          <h2>What's your health goal?</h2>
+          <p class="muted">AI will optimize your plan around this.</p>
+          <div class="option-grid">
+            <button class="opt" data-val="Weight Loss">
+              ⚖️<br />Weight Loss
+            </button>
+            <button class="opt" data-val="Muscle Gain">
+              💪<br />Muscle Gain
+            </button>
+            <button class="opt" data-val="Maintain">🧘<br />Maintain</button>
+            <button class="opt" data-val="Heart Health">
+              ❤️<br />Heart Health
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Conditions -->
+        <div class="onboard-step" data-step="3">
+          <h2>Any health conditions?</h2>
+          <p class="muted">Select all that apply (optional).</p>
+          <div class="option-grid multi">
+            <button class="opt" data-val="Diabetes">🩺 Diabetes</button>
+            <button class="opt" data-val="Hypertension">💓 Hypertension</button>
+            <button class="opt" data-val="Gluten-free">🌾 Gluten-free</button>
+            <button class="opt" data-val="Lactose">
+              🥛 Lactose Intolerant
+            </button>
+            <button class="opt" data-val="None">✅ None</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Budget -->
+        <div class="onboard-step" data-step="4">
+          <h2>Monthly grocery budget?</h2>
+          <p class="muted">Drag the slider to set your comfort zone.</p>
+          <div class="slider-wrap">
+            <div class="budget-display">₹<span id="ob-budget">3000</span></div>
+            <input
+              type="range"
+              id="ob-budget-range"
+              min="1000"
+              max="15000"
+              step="500"
+              value="3000"
+            />
+            <div class="range-labels"><span>₹1k</span><span>₹15k</span></div>
+          </div>
+        </div>
+
+        <div class="onboard-nav">
+          <button class="btn-ghost" id="ob-back">← Back</button>
+          <button class="btn-glow" id="ob-next">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== MAIN APP =================== -->
+    <div id="app" class="hidden">
+      <!-- HOME -->
+      <section id="home" class="screen app-screen active">
+        <div class="top-bar">
+          <div>
+            <p class="muted small" id="greet-time">Good morning</p>
+            <h2 id="greet-name">Hello!</h2>
+          </div>
+          <div class="avatar" id="home-avatar">👤</div>
+        </div>
+
+        <div class="glass-card budget-card">
+          <div class="budget-row">
+            <div>
+              <p class="muted small">Monthly Budget</p>
+              <h3 id="budget-current">₹0 / ₹3000</h3>
+            </div>
+            <div class="circle-pct"><span id="budget-pct">0%</span></div>
+          </div>
+          <div class="progress-bar"><div id="budget-progress"></div></div>
+          <p class="muted small" id="budget-note">
+            Start shopping to track your spending.
+          </p>
+        </div>
+
+        <h3 class="section-title">Quick Actions</h3>
+        <div class="quick-actions">
+          <button class="qa-card" data-nav="ai-builder">
+            <span>🤖</span>AI Builder
+          </button>
+          <button class="qa-card" data-nav="meal">
+            <span>🍽️</span>Meal Plan
+          </button>
+          <button class="qa-card" data-nav="monthly">
+            <span>📅</span>Monthly
+          </button>
+          <button class="qa-card" data-nav="refill">
+            <span>🔁</span>Auto Refill
+          </button>
+          <button class="qa-card" data-nav="scanner">
+            <span>📷</span>Scan Bill
+          </button>
+          <button class="qa-card" data-nav="insights">
+            <span>📊</span>Insights
+          </button>
+        </div>
+
+        <h3 class="section-title">Popular Items</h3>
+        <div class="carousel" id="popular-carousel"></div>
+
+        <div class="glass-card ai-tip">
+          <span class="tip-icon">💡</span>
+          <div>
+            <strong>AI Tip</strong>
+            <p id="ai-tip-text">
+              Add whole grains to your cart for 40% better fiber intake.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CART / SHOP -->
+      <section id="cart" class="screen app-screen">
+        <div class="top-bar">
+          <h2>Smart Cart</h2>
+          <div class="muted small" id="cart-subtitle">
+            Shop healthy, save smart
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <input type="text" id="search" placeholder="🔍 Search groceries..." />
+          <button class="voice-btn" id="voice-btn" title="Voice search">
+            🎙️
+          </button>
+        </div>
+
+        <div class="chip-row" id="cat-chips">
+          <button class="chip active" data-cat="all">All</button>
+          <button class="chip" data-cat="Grain">🌾 Grains</button>
+          <button class="chip" data-cat="Protein">🍗 Protein</button>
+          <button class="chip" data-cat="Dairy">🥛 Dairy</button>
+          <button class="chip" data-cat="Fruit">🍎 Fruits</button>
+          <button class="chip" data-cat="Veg">🥬 Veggies</button>
+          <button class="chip" data-cat="Snack">🥜 Snacks</button>
+          <button class="chip" data-cat="Oil">🫒 Oils</button>
+        </div>
+
+        <div id="cart-view-toggle" class="view-toggle">
+          <button class="vt active" data-view="shop">Shop</button>
+          <button class="vt" data-view="basket">
+            My Basket <span id="basket-count" class="mini-badge">0</span>
+          </button>
+        </div>
+
+        <div id="shop-grid" class="grid-products"></div>
+
+        <div id="basket-view" class="hidden">
+          <div class="glass-card score-card">
+            <div>
+              <p class="muted small">Cart Health Score</p>
+              <h3 id="score-label">0 / 100</h3>
+            </div>
+            <div class="health-meter"><div id="score-fill"></div></div>
+          </div>
+          <div id="basket-list"></div>
+          <div id="basket-summary" class="hidden">
+            <div class="glass-card ai-swap" id="swap-box"></div>
+            <div class="glass-card totals-card">
+              <div class="row">
+                <span>Items</span><span id="basket-items">0</span>
+              </div>
+              <div class="row total">
+                <span>Total</span><span id="basket-total">₹0</span>
+              </div>
+              <button class="btn-glow" id="checkout-btn">Checkout →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI BUILDER -->
+      <section id="ai-builder" class="screen app-screen">
+        <div class="top-bar"><h2>🤖 AI Cart Builder</h2></div>
+        <p class="muted">Describe what you want — AI will build your cart.</p>
+        <div class="prompt-box">
+          <textarea
+            id="ai-prompt"
+            placeholder="e.g. Healthy groceries under ₹2000 for muscle gain"
+          ></textarea>
+          <button class="btn-glow" id="build-btn">✨ Generate Cart</button>
+        </div>
+        <div class="chip-row" id="suggest-chips">
+          <button class="chip" data-p="Healthy groceries under ₹2000">
+            Healthy under ₹2000
+          </button>
+          <button class="chip" data-p="High protein for muscle gain ₹3000">
+            High protein ₹3000
+          </button>
+          <button class="chip" data-p="Weight loss essentials under ₹1500">
+            Weight loss ₹1500
+          </button>
+          <button class="chip" data-p="Heart healthy breakfast items">
+            Heart healthy
+          </button>
+          <button class="chip" data-p="Diabetic friendly groceries">
+            Diabetic friendly
+          </button>
+        </div>
+        <div id="builder-output"></div>
+      </section>
+
+      <!-- MEAL PLANNER -->
+      <section id="meal" class="screen app-screen">
+        <div class="top-bar"><h2>🍽️ Meal Planner</h2></div>
+        <p class="muted">Select your goal — AI generates a 7-day plan.</p>
+        <div class="goal-pills" id="meal-goals">
+          <button class="chip active" data-goal="Balanced">Balanced</button>
+          <button class="chip" data-goal="Weight Loss">Weight Loss</button>
+          <button class="chip" data-goal="Muscle Gain">Muscle Gain</button>
+          <button class="chip" data-goal="Heart Health">Heart Health</button>
+        </div>
+        <div id="meal-plan" class="meal-days"></div>
+      </section>
+
+      <!-- INSIGHTS -->
+      <section id="insights" class="screen app-screen">
+        <div class="top-bar"><h2>📊 Insights</h2></div>
+        <div class="stat-grid">
+          <div class="glass-card stat">
+            <p class="muted small">This Month</p>
+            <h3 id="stat-spent">₹0</h3>
+            <span class="stat-sub">spent</span>
+          </div>
+          <div class="glass-card stat">
+            <p class="muted small">Avg Health</p>
+            <h3 id="stat-health">0</h3>
+            <span class="stat-sub">/ 100</span>
+          </div>
+          <div class="glass-card stat">
+            <p class="muted small">Saved</p>
+            <h3 id="stat-saved">₹0</h3>
+            <span class="stat-sub">via swaps</span>
+          </div>
+          <div class="glass-card stat">
+            <p class="muted small">Orders</p>
+            <h3 id="stat-orders">0</h3>
+            <span class="stat-sub">total</span>
+          </div>
+        </div>
+
+        <div class="glass-card chart-card">
+          <h4>Weekly Spending</h4>
+          <div class="bar-chart" id="bar-chart"></div>
+        </div>
+
+        <div class="glass-card chart-card">
+          <h4>Health Score Breakdown</h4>
+          <div class="pie-wrap">
+            <div class="pie" id="pie"></div>
+            <div class="pie-legend" id="pie-legend"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MONTHLY PLANNER -->
+      <section id="monthly" class="screen app-screen">
+        <div class="top-bar"><h2>📅 Monthly Planner</h2></div>
+        <p class="muted">Set budget + family size — AI plans your month.</p>
+        <div class="glass-card">
+          <label>Budget</label>
+          <div class="budget-display">
+            ₹<span id="mp-budget-val">3000</span>
+          </div>
+          <input
+            type="range"
+            id="mp-budget"
+            min="1000"
+            max="20000"
+            step="500"
+            value="3000"
+          />
+          <label style="margin-top: 16px; display: block">Family Size</label>
+          <input
+            type="range"
+            id="mp-people"
+            min="1"
+            max="6"
+            step="1"
+            value="2"
+          />
+          <p class="muted small" id="mp-people-val">2 people</p>
+          <button
+            class="btn-glow"
+            id="mp-build"
+            style="margin-top: 16px; width: 100%"
+          >
+            🤖 Generate Plan
+          </button>
+        </div>
+        <div id="mp-output"></div>
+      </section>
+
+      <!-- AUTO REFILL -->
+      <section id="refill" class="screen app-screen">
+        <div class="top-bar"><h2>🔁 Auto Refill</h2></div>
+        <p class="muted">Toggle items for automatic monthly refill.</p>
+        <div id="refill-list"></div>
+      </section>
+
+      <!-- RECEIPT SCANNER -->
+      <section id="scanner" class="screen app-screen">
+        <div class="top-bar"><h2>📷 Receipt Scanner</h2></div>
+        <div class="upload-box" id="upload-box">
+          <div class="upload-icon">📤</div>
+          <p>Tap to upload / drop receipt image</p>
+          <input type="file" id="receipt-input" accept="image/*" hidden />
+        </div>
+        <div id="scan-result"></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="profile" class="screen app-screen">
+        <div class="top-bar"><h2>Profile</h2></div>
+        <div class="glass-card profile-card">
+          <div class="profile-avatar" id="profile-avatar">👤</div>
+          <h3 id="profile-name">User</h3>
+          <p class="muted" id="profile-email">user@email.com</p>
+        </div>
+        <div class="glass-card">
+          <h4>Your Preferences</h4>
+          <ul class="pref-list">
+            <li><span>Lifestyle</span><b id="pref-life">—</b></li>
+            <li><span>Goal</span><b id="pref-goal">—</b></li>
+            <li><span>Conditions</span><b id="pref-cond">—</b></li>
+            <li><span>Budget</span><b id="pref-budget">—</b></li>
+          </ul>
+        </div>
+        <div class="glass-card">
+          <h4>Navigate</h4>
+          <div class="nav-list">
+            <button data-nav="home">🏠 Home</button>
+            <button data-nav="ai-builder">🤖 AI Builder</button>
+            <button data-nav="meal">🍽️ Meal Planner</button>
+            <button data-nav="monthly">📅 Monthly Planner</button>
+            <button data-nav="refill">🔁 Auto Refill</button>
+            <button data-nav="scanner">📷 Receipt Scanner</button>
+            <button data-nav="insights">📊 Insights</button>
+          </div>
+        </div>
+        <button class="btn-glow danger" id="logout-btn">Logout</button>
+      </section>
+
+      <!-- BOTTOM NAV -->
+      <nav class="bottom-nav">
+        <button data-nav="home" class="active"><span>🏠</span>Home</button>
+        <button data-nav="cart">
+          <span>🛒</span>Cart<em class="cart-badge" id="nav-cart-badge">0</em>
+        </button>
+        <button data-nav="ai-builder" class="nav-ai"><span>✨</span>AI</button>
+        <button data-nav="insights"><span>📊</span>Insights</button>
+        <button data-nav="profile"><span>👤</span>Profile</button>
+      </nav>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
